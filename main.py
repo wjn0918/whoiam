@@ -49,4 +49,10 @@ async def read_root(request: Request):
 if __name__ == "__main__":
     import uvicorn
     port = int(os.getenv('PORT', 8000))
-    uvicorn.run(app, host="0.0.0.0", port=port)
+    uvicorn.run(
+        "main:app",
+        host="0.0.0.0",
+        port=6000,
+        log_level="critical",  # ❌ 关闭 info/debug
+        access_log=False       # ❌ 关闭访问日志
+    )
